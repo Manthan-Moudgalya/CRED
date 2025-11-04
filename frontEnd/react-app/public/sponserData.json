@@ -1,0 +1,35 @@
+[
+    {
+        "title": "Swiggy",
+        "imageSrc": "../src/assets/Swiggy.png"
+    },
+    {
+        "title": "Zomato",
+        "imageSrc": "../src/assets/Zomato.jpg"
+    },
+    {
+        "title": "Paytm",
+        "imageSrc": "../src/assets/Paytm.png"
+    },
+    {
+        "title": "FlipKart",
+        "imageSrc": "../src/assets/flipkart.png"
+    },
+    {
+        "title": "Eat Fit",
+        "imageSrc": "../src/assets/eat-fit.jpeg"
+    },
+    {
+        "title": "HipBar",
+        "imageSrc": "../src/assets/HipBar-Logo.png"
+    },
+    
+    {
+        "title": "Croma",
+        "imageSrc": "../src/assets/Croma-Logo.jpg"
+    },
+    {
+        "title": "Reliance",
+        "imageSrc": "../src/assets/Reliance-Digital-Logo.jpg"
+    }
+]

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIBIL Score</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #121212;
+      font-family: "Roboto", sans-serif;
+      color: #ffffff;
+    }
+
+    .gauge {
+      width: 100%;
+      max-width: 400px; /* Bigger gauge */
+      font-size: 36px; /* Slightly larger font */
+      color: #ffffff;
+    }
+
+    .gauge__body {
+      width: 100%;
+      height: 0;
+      padding-bottom: 50%;
+      background: #333;
+      position: relative;
+      border-top-left-radius: 100% 200%;
+      border-top-right-radius: 100% 200%;
+      /* border-bottom-right-radius: 100% 50%; */
+      overflow: hidden;
+      /* border: 3px solid red; */
+    }
+
+    .gauge__fill {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: inherit;
+      height: 100%;
+      background: #76c7c0; /* Soft teal */
+      transform-origin: center top;
+      transform: rotate(0.5turn);
+      transition: transform 2s ease;
+    }
+    
+    .gauge__cover {
+      width: 70%; /* Adjusted for larger gauge */
+      height: 140%;
+      background: #222; /* Darker cover */
+      color: #76c7c0; /* Matches fill */
+      border-radius: 50%;
+      position: absolute;
+      top: 25%; /* Center cover */
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #76c7c0;
+      border: none;
+      border-radius: 5px;
+      color: #121212;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #5aa89f;
+    }
+  </style>
+</head>
+<body>
+  <div class="gauge">
+    <div class="gauge__body">
+      <div class="gauge__fill"></div>
+      <div class="gauge__cover">0</div>
+    </div>
+  </div>
+
+  <button onclick="start()">Check CIBIL</button>
+
+  <script>
+    const gaugeElement = document.querySelector(".gauge");
+
+    // Function to generate a random number between 0 and 900
+    function generateRandomValue() {
+      return Math.floor(Math.random() * 901); // Random number between 0 and 900
+    }
+
+    // Function to set the gauge value
+    function setGaugeValue(gauge, value) {
+      if (value < 0 || value > 900) {
+        return;
+      }
+
+      // Calculate the rotation (value / 900 mapped to 180 degrees)
+      const rotation = (value / 900) * 0.5; // Convert value to turn (half-circle)
+
+      gauge.querySelector(".gauge__fill").style.transform = `rotate(${rotation}turn)`;
+      gauge.querySelector(".gauge__cover").textContent = value; // Display the value
+    }
+
+    // Start function triggered by the button
+    function start() {
+      const value = generateRandomValue();
+      setGaugeValue(gaugeElement, value);
+    }
+  </script>
+</body>
+</html>

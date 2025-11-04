@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh; 
+            margin: 0;
+            background-color: rgb(0, 0, 0);
+            font-family: Arial, sans-serif; 
+        }
+
+        #signUpForm {
+            height: 68%;
+            width: 40%;
+            border-radius: 17px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: rgb(255, 255, 255);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+            padding: 20px; 
+        }
+
+        input {
+            font-family: Arial, sans-serif; 
+            font-size: 20px; 
+            border-radius: 6px;
+            font-weight: normal; 
+            color: #333; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            width: 87%; 
+            box-sizing: border-box; 
+        }
+
+        .userInputs:focus {
+            outline: none; 
+            border: solid 2px #4CAF50 ; 
+        }
+
+        button {
+            padding: 7px 20px; 
+            font-size: 20px; 
+            border-radius: 6px; 
+            border: none; 
+            background-color: #4CAF50; 
+            color: white;
+            cursor: pointer; 
+            transition: background-color 0.2s; 
+            margin: 10px 0; 
+        }
+
+        button:hover {
+            background-color: #399f3e; 
+        }
+
+        p {
+            margin: 10px 0; 
+            font-size: 15px;
+        }
+
+        .button-container {
+            width: 70%;
+            display: flex;
+            flex-direction: row; 
+            justify-content: center; 
+            align-items: center; 
+        }
+
+        .signIn {
+            font-size: 17px;
+            margin-top: 10px; 
+            padding: 7px 20px; 
+            align-self: flex; 
+            width: 100%; 
+            text-align: right; 
+        }
+
+        @media screen and (max-width: 600px) {
+            .userInputs{
+                font-size: 15px;
+            }
+            #signUpForm {
+                width: 85%;
+            }
+            .subBtn {
+                font-size: 13px;
+            }
+            .signIn {
+                font-size: 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <form id="signUpForm">
+        
+        <p style="font-size: 30px;">Sign Up</p>
+        <input id="username"class="userInputs" type="text" name="username" placeholder="Enter your username" required>
+        <input id="email" class="userInputs" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+        <input id="password" class="userInputs" type="password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+        <input id="confirm-password" class="userInputs" type="password" name="confirm-password" placeholder="Confirm your password" autocomplete="new-password" required>
+        
+        <div class="button-container">
+            <button type="submit" class="subBtn">SignUp</button>
+            <p class="signIn"><a href="signIn.html">Already have an account? Sign In</a></p>
+        </div>
+
+        <div class="errorMsg"></div>
+       
+    </form>
+    <script>
+        document.querySelector(".subBtn").addEventListener("click", async function(event) {
+            event.preventDefault(); 
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const confirmPassword = document.getElementById("confirm-password").value;
+            const email = document.getElementById('email').value;
+            const errorMsg = document.querySelector(".errorMsg");
+            let errorMsgSize = '20px';
+            // Reset the error message block
+            errorMsg.style.display = 'none'; 
+            errorMsg.innerHTML = '';
+
+            // Check for empty fields
+            if (!username || !password || !confirmPassword || !email) {
+                errorMsg.innerHTML = "All fields are required";
+                errorMsg.style.color = "red";
+                errorMsg.style.display = 'block'; 
+                return; 
+            }
+
+            // Check for password Length
+            if(password.length < 6){
+                console.log("here");
+                errorMsg.innerHTML = "password must be of length 6 or more";
+                errorMsg.style.color = "red";
+                errorMsg.style.display = 'block'; 
+                errorMsg.style.fontSize = errorMsgSize;
+                return;
+            }
+
+            // Check for matching passwords
+            if (password !== confirmPassword) { 
+                errorMsg.innerHTML = "Credentials do not match.";
+                errorMsg.style.color = "red";
+                errorMsg.style.display = 'block'; 
+                errorMsg.style.fontSize = errorMsgSize;
+                return;
+            } 
+            try{
+                const response = await fetch('http://127.0.0.1:7230/signUp', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({username, password, email})
+                });
+                
+                if(!response.ok) {
+                    // Parse the JSON Object
+                    const resData = await response.json();
+                    errorMsg.innerHTML = resData.error;
+                    // Display the error message
+                    errorMsg.style.color = "red";
+                    errorMsg.style.display = 'block';
+                    return;
+                } 
+
+                // local storage
+                localStorage.setItem('username', username);
+
+                window.location.href = "CardDetail.html";              
+               // alert("Account successfully created");
+            } catch(err) {
+                errorMsg.innerHTML = err.message + " here"; // Display the error message
+                errorMsg.style.color = "red";
+                errorMsg.style.display = 'block';
+
+            }
+        })
+            
+    </script>
+    
+</body>
+</html>
